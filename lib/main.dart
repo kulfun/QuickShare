@@ -83,7 +83,8 @@ class _MyHomePageState extends State<MyHomePage> {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-              )
+              ),
+              const CloseButton(color: Colors.white,)
           ],
         )
       ),
@@ -109,8 +110,8 @@ class _MyHomePageState extends State<MyHomePage> {
 
 
                     child: Padding(
-                  padding: const EdgeInsets.all(16),
-                child: const Text('First Card'),
+                      padding: const EdgeInsets.all(16),
+                        child: const Text('First Card'),
 
                     )
                 ),
