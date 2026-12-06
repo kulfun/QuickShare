@@ -1,6 +1,7 @@
 import 'dart:io';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:window_manager/window_manager.dart';
+import 'set.dart';
 
 
 
@@ -33,7 +34,7 @@ class MyApp extends StatelessWidget {
       title: 'QuickShare',
       theme: ThemeData(
         
-        colorScheme: .fromSeed(seedColor: Colors.teal),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
       ),
       home: const MyHomePage(title: 'QuickShare'),
     );
@@ -69,7 +70,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
         child: Drawer(
           
-            backgroundColor: const Color(0xFFFCA895F),
+            backgroundColor: const Color(0xFFFCA895),
         child: ListView(
             padding: EdgeInsets.zero,
           children: [
@@ -84,7 +85,25 @@ class _MyHomePageState extends State<MyHomePage> {
                   ),
                 ),
               ),
-              const CloseButton(color: Colors.white,)
+              const CloseButton(color: Colors.white,),
+
+              ListTile(
+                leading: const Icon(Icons.brush),
+                title: const Text('Open Canvas'),
+                onTap: () {
+                  Navigator.pop(context);
+                    Navigator.push(
+                      context, 
+                       MaterialPageRoute(
+                        builder: (_) => const CanvasPage(),
+                    ),
+                  );
+                },
+              )
+
+
+
+
           ],
         )
       ),
